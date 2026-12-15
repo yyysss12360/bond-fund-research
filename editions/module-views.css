@@ -1,0 +1,309 @@
+/* Applied holdings and the edit sheet have separate visual hierarchies. */
+.hold-workspace {
+  --hold-tone-0:#191919; --hold-tone-1:#777; --hold-tone-2:#a14937; --hold-tone-3:#5d705a; --hold-tone-4:#655f83;
+  display:grid; gap:16px; align-items:start; margin-bottom:22px; min-width:0;
+}
+.hold-overview { display:grid; gap:14px; min-width:0 }
+.hold-identity,.hold-allocation,.hold-book { min-width:0; padding:22px; border-radius:var(--radius); background:var(--surface); border:1px solid var(--line); box-shadow:var(--card-shadow) }
+#portfolio-page .hold-account { display:flex; align-items:center; gap:10px; font-size:17px; font-weight:700 }
+.hold-account>span,.hold-symbol { display:grid; place-items:center; flex:none; border-radius:12px; width:39px; height:39px; background:var(--soft); color:var(--accent) }
+.hold-quantity { margin:20px 0 18px }
+.hold-quantity>span,.hold-facts span { display:block; color:var(--muted); font-size:13px }
+.hold-quantity strong { font-size:clamp(42px,4.1vw,64px); line-height:1.1; letter-spacing:-.04em }
+.hold-quantity small { font-size:14px; margin-left:9px }
+.hold-facts { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.hold-facts b { display:block; font-size:17px; margin-top:4px }
+#portfolio-page :is(.hold-book,.hold-allocation) h3 { margin:0; font:700 18px/1.4 var(--workspace-font); color:var(--ink) }
+.hold-allocation-body { display:flex; align-items:center; flex-wrap:wrap; gap:20px; margin-top:17px }
+.hold-ring { display:grid; flex:none; place-items:center; height:80px; width:80px; border-radius:50% }
+.hold-ring>div { width:68%; height:68%; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:50%; background:var(--surface); line-height:1.25 }
+.hold-ring b { font-size:20px }
+.hold-ring small { font-size:10px; color:var(--muted) }
+.hold-allocation ul { list-style:none; padding:0; margin:0; min-width:135px; flex:1; display:grid; gap:8px }
+.hold-allocation li { display:grid; grid-template-columns:8px 1fr auto; align-items:center; gap:7px; font-size:13px }
+.hold-allocation li i { border-radius:4px; width:8px; height:8px; background:var(--tone) }
+.hold-book-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:12px }
+.hold-actions { display:flex; align-items:center; gap:6px }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-actions button { min-height:38px; padding:7px 12px; display:inline-flex; gap:5px; align-items:center; border-radius:12px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:600 13px var(--workspace-font) }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-actions .hold-edit { background:var(--accent); color:var(--on-solid); border-color:transparent }
+.hold-actions .ws-icon { width:15px; height:15px }
+.hold-list { display:grid; gap:0 }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-row { display:flex; width:100%; gap:12px; align-items:center; background:transparent; border:none; border-radius:0; box-shadow:none; border-bottom:1px solid var(--line); padding:11px 3px; color:var(--ink); text-align:left; font:inherit }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-row:last-child { border-bottom-color:transparent }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-row:hover { background:var(--soft) }
+.hold-row .hold-symbol { width:38px; height:38px; color:var(--tone); background:color-mix(in srgb,var(--tone) 9%,var(--surface)) }
+.hold-product { display:grid; gap:4px; flex:1; min-width:0 }
+.hold-product strong { font-size:15px; line-height:1.4; white-space:normal; overflow-wrap:anywhere }
+.hold-product small { color:var(--muted); font-size:12px; font-weight:400 }
+.hold-product i { font-style:normal; padding:0 3px }
+.hold-weight { display:grid; justify-items:end; gap:4px; flex:none }
+.hold-weight b { font-size:17px }
+.hold-meter { display:block; width:52px; height:4px; background:var(--tint); border-radius:4px; overflow:hidden }
+.hold-meter i { display:block; height:100%; background:var(--tone) }
+.hold-chevron { color:var(--muted); display:flex }
+.hold-chevron svg { width:15px;height:15px }
+[data-design] .hold-dialog:not([open]) { display:none }
+html[data-design] dialog.hold-dialog[open] {
+  position:fixed; inset:0; margin:auto; display:flex; flex-direction:column; width:min(570px,calc(100% - 28px)); max-width:none; max-height:min(85dvh,820px);
+  padding:0; border:1px solid var(--line); border-radius:23px; background:var(--surface); color:var(--ink); box-shadow:0 20px 80px #0003; font:15px/1.5 var(--workspace-font)
+}
+.hold-dialog::backdrop { background:#10121666 }
+.hold-dialog-head,.hold-dialog .pw-applybar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 22px }
+#portfolio-page .hold-dialog-head h2 { margin:0; font-size:21px; color:var(--ink) }
+#portfolio-page .hold-dialog-head button { width:36px; height:36px; padding:0; border:none; background:var(--soft); color:var(--ink); border-radius:50%; display:grid; place-items:center }
+.hold-edit-tabs { display:flex; padding:4px; background:var(--soft); border-radius:14px; gap:4px; margin:0 22px 12px }
+html[data-design] .hold-edit-tabs>button { flex:1; padding:8px; border:0; border-radius:10px; background:transparent; color:var(--muted); font-weight:600 }
+html[data-design] .hold-edit-tabs>button[aria-pressed=true] { background:var(--accent); color:var(--on-solid) }
+.hold-dialog-body { padding:4px 22px 18px; overflow:auto; overscroll-behavior:contain; min-height:0 }
+#portfolio-page .hold-dialog [hidden] { display:none!important }
+html[data-design] #portfolio-page .hold-dialog .pw-editarea { padding:0; background:transparent; border:0 }
+.hold-dialog #pa-input-state { display:flex; gap:6px; align-items:center; flex-wrap:wrap; color:var(--muted); font-size:12px; padding-bottom:10px }
+html[data-design] #portfolio-page .hold-dialog :is(textarea,select,.pw-weight input) { border:1px solid var(--line); border-radius:10px; background:var(--soft); color:var(--ink); font-family:var(--workspace-font) }
+html[data-design] #portfolio-page .hold-dialog textarea { width:100%; padding:12px 15px; height:145px; line-height:1.6 }
+.hold-dialog .pw-applybar { margin:0; border-top:1px solid var(--line); background:var(--surface) }
+html[data-design] #portfolio-page .hold-dialog #pa-run { background:var(--accent); color:var(--on-solid); border:0; padding:10px 20px; border-radius:12px; flex:none }
+.hold-error { margin:0; padding:8px 22px; color:#b8332c }
+html:has(.hold-dialog[open]) { overflow:hidden }
+html[data-design] #app .module-options { margin:0 0 12px; overflow:visible; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); box-shadow:var(--card-shadow) }
+.module-options-toggle { list-style:none; display:flex; gap:12px; align-items:center; padding:13px 17px; cursor:pointer; color:var(--ink); font-size:14px }
+.module-options-toggle::-webkit-details-marker { display:none }
+.module-options-value { color:var(--muted); margin-left:auto; font-size:12px; text-align:right }
+.module-options-icon { display:flex; border-radius:50%; padding:4px; background:var(--soft); color:var(--accent) }
+.module-options-icon svg { width:16px; height:16px }
+details[open]>.module-options-toggle .module-options-icon { transform:rotate(180deg) }
+html[data-design] #app .module-options>.panel { border:none; border-top:1px solid var(--line); box-shadow:none; border-radius:0 0 var(--radius) var(--radius); margin:0 }
+html[data-design] #app .detail-switch-tools { padding:0 14px 10px }
+html[data-design] #app .detail-switch-tools .v3-breadcrumb { margin:0; }
+html[data-design] #portfolio-page .pa-section-head h2>i { display:none }
+html[data-design] #app .edition-sections { display:flex; align-items:center; flex-wrap:nowrap; gap:6px; padding:7px; height:auto; min-height:0; border:0; background:var(--page); border-radius:15px; box-shadow:none; overflow-x:auto; scrollbar-width:thin; max-width:100%; margin:12px 0; }
+html[data-design] #app .edition-sections>:is(button,a) { display:inline-flex; align-items:center; gap:7px; justify-content:center; flex:0 0 auto; min-height:39px; padding:8px 14px; border:0; border-radius:999px; background:var(--soft); color:var(--muted); box-shadow:none; text-decoration:none; font:600 13px/1.4 var(--workspace-font); white-space:nowrap; transition:background-color 140ms ease,color 140ms ease }
+html[data-design] #app .edition-sections>:is(button,a)::after,html[data-design] #app .edition-sections>:is(button,a)::before { content:none }
+html[data-design] #app .edition-sections>:is(button,a):hover { background:var(--tint); color:var(--ink) }
+html[data-design] #app .edition-sections>:is(.active,[aria-current="location"],[aria-pressed="true"]) { background:var(--accent); color:var(--on-solid); border:0; box-shadow:none }
+html[data-design] #app .edition-sections>:focus-visible,.hold-row:focus-visible,.module-options-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:-2px }
+
+/* Ink uses a balance card and a chronological-style ledger. */
+html[data-design=ink] .hold-workspace { grid-template-columns:minmax(235px,0.65fr) minmax(0,1.35fr) }
+html[data-design=ink] .hold-identity { background:#111; color:white; border:0; }
+html[data-design=ink] .hold-account>span { background:#313131; color:white }
+html[data-design=ink] .hold-quantity>span,html[data-design=ink] .hold-facts span { color:#c8c8c8 }
+html[data-design=ink] .hold-facts { padding-top:14px; border-top:1px solid #3d3d3d }
+html[data-design=ink] #app .edition-sections { background:var(--surface); border-radius:22px; padding:7px; }
+html[data-design=ink] .hold-dialog[open] { inset:auto 0 0 auto; margin:0; width:min(540px,100%); max-height:94dvh; border-radius:22px 22px 0 0 }
+
+/* Xinying pairs the account total and allocation above its detail register. */
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-workspace { --hold-tone-0:var(--accent); --hold-tone-1:var(--xy-gold,#ac8657); --hold-tone-2:#7783b3 }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-overview { grid-template-columns:1fr 1fr }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-identity { display:grid; grid-template-columns:1fr 1fr; align-items:center; column-gap:18px }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-account { grid-column:1/-1 }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-account>span { background:var(--tint) }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-facts { grid-template-columns:1fr; gap:8px; }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-facts>div { background:var(--soft); border-radius:12px; padding:7px 12px }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-facts b { margin:0; font-size:15px }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-quantity strong { color:var(--accent) }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-allocation-body { gap:24px; margin:20px 0 4px }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-ring { width:96px; height:96px }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-list { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:28px }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-book-head h3,html:is([data-design=xinying],[data-portfolio-layout]) .hold-allocation h3 { border-left:4px solid var(--accent); padding-left:9px }
+html[data-design=xinying] #app .edition-sections { background:var(--soft); border:1px solid var(--line); border-radius:14px; gap:3px; padding:4px; width:fit-content }
+html[data-design=xinying] #app .edition-sections>:is(a,button) { background:transparent; border-radius:10px }
+html[data-design=xinying] #app .edition-sections>:is(.active,[aria-current="location"],[aria-pressed="true"]) { background:var(--accent); color:var(--on-solid) }
+
+/* Xiaolu uses an illustrated-color identity tile and a two-column product catalog. */
+html[data-design=fusion] .hold-workspace { --hold-tone-0:#335ceb; --hold-tone-1:#007a5c; --hold-tone-2:#ae5924; }
+html[data-design=fusion] .hold-overview { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) }
+html[data-design=fusion] .hold-identity { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:13px; padding:22px 26px; color:white; background:linear-gradient(125deg,#376dff,#203bb7); box-shadow:0 14px 30px -19px #1b3ec4; border:0 }
+html[data-design=fusion] .hold-account>span { background:#ffffff29; color:#fff }
+html[data-design=fusion] .hold-quantity { grid-column:1; margin:0 }
+html[data-design=fusion] .hold-facts { grid-row:1/3; grid-column:2; grid-template-columns:1fr; gap:8px }
+html[data-design=fusion] .hold-facts>div { border-radius:13px; background:#ffffff19; border:1px solid #ffffff26; padding:8px 12px }
+html[data-design=fusion] :is(.hold-quantity>span,.hold-facts span) { color:#e0e8ff }
+html[data-design=fusion] .hold-book { padding:5px 0; background:transparent; border:0; box-shadow:none }
+html[data-design=fusion] .hold-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+html[data-design=fusion] #portfolio-page .hold-row { padding:17px; border:0; background:#fff; border-radius:20px; box-shadow:var(--card-shadow) }
+html[data-design=fusion] .hold-row .hold-symbol { color:#fff; background:linear-gradient(150deg,color-mix(in srgb,var(--tone) 77%,white),var(--tone)); box-shadow:0 3px 8px #30241817; border-radius:12px; width:44px; height:44px }
+html[data-design=fusion] #app .edition-sections { background:var(--page); border-radius:0; padding:5px 0 8px; gap:8px }
+html[data-design=fusion] #app .edition-sections>:is(a,button) { border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:14px; padding:7px 11px 7px 7px }
+.edition-section-mark { display:grid; place-items:center; width:25px; height:25px; background:color-mix(in srgb,var(--mark-color) 10%,white); color:var(--mark-color); border-radius:7px }
+.edition-section-mark .ws-icon { width:16px; height:16px }
+html[data-design=fusion] #app .edition-sections>:is(.active,[aria-current="location"],[aria-pressed="true"]) { background:var(--ink); color:white; border-color:transparent }
+@media(max-width:1000px) {
+  html[data-design=ink] .hold-workspace { grid-template-columns:1fr }
+  html[data-design=ink] .hold-overview { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:720px) {
+  .hold-identity,.hold-allocation,.hold-book { padding:16px }
+  .hold-workspace,.hold-overview { gap:10px }
+  html[data-design] .hold-overview { grid-template-columns:1fr }
+  html[data-design=ink] .hold-identity { display:grid; grid-template-columns:1fr auto; align-items:center; }
+  html[data-design=ink] .hold-quantity { margin:0; text-align:right }
+  html[data-design=ink] .hold-facts { grid-column:1/-1; margin-top:12px }
+  .hold-book-head { gap:8px }
+  .hold-allocation-body { margin-top:10px }
+  html[data-design] .hold-ring { height:62px; width:62px }
+  html[data-design] .hold-list { grid-template-columns:1fr }
+  .hold-product strong { font-size:14px }
+  .hold-weight b { font-size:15px }
+  .hold-chevron { display:none }
+  html[data-design] #app .edition-sections { top:0; }
+  html[data-design] dialog.hold-dialog[open] { width:100%; inset:auto 0 0; margin:0; max-height:92dvh; border-radius:21px 21px 0 0; padding-bottom:env(safe-area-inset-bottom) }
+}
+@media(prefers-reduced-motion:reduce){ html[data-design] #app .edition-sections>* { transition:none } }
+
+/* Related controls use a smaller version of their edition's section selector. */
+html[data-design] #app :is(.rangechips,.v3-periods,.history-tabs,.rd-result-tabs,.pk-holding-periods,.detail-example-tabs) {
+  display:inline-flex; align-items:center; flex-wrap:wrap; justify-content:flex-start; gap:4px; max-width:100%; border:0; background:transparent;
+}
+html[data-design] #app :is(.rangechips,.v3-periods,.history-tabs,.rd-result-tabs,.pk-holding-periods,.detail-example-tabs)>button {
+  display:inline-flex; align-items:center; justify-content:center; padding:6px 11px; min-height:32px; height:auto; width:auto; border:0; border-radius:999px; box-shadow:none;
+  font:550 12px/1.45 var(--workspace-font); color:var(--muted); background:var(--soft); white-space:nowrap
+}
+html[data-design=xinying] #app :is(.rangechips,.v3-periods,.history-tabs,.rd-result-tabs,.pk-holding-periods,.detail-example-tabs) { padding:3px; border-radius:12px; background:var(--soft); gap:2px }
+html[data-design=xinying] #app :is(.rangechips,.v3-periods,.history-tabs,.rd-result-tabs,.pk-holding-periods,.detail-example-tabs)>button { border-radius:9px; background:transparent }
+html[data-design=fusion] #app :is(.rangechips,.v3-periods,.history-tabs,.rd-result-tabs,.pk-holding-periods,.detail-example-tabs)>button { border-radius:10px; background:var(--surface); box-shadow:inset 0 0 0 1px var(--line) }
+html[data-design] #app :is(.rangechips,.v3-periods,.history-tabs,.rd-result-tabs,.pk-holding-periods,.detail-example-tabs)>button:is(.active,[aria-selected=true],[aria-pressed=true]) { background:var(--accent); color:var(--on-solid); box-shadow:none }
+html[data-design] #app :is(.rangechips,.v3-periods,.history-tabs,.rd-result-tabs,.pk-holding-periods,.detail-example-tabs)>button:disabled { opacity:.45; cursor:default }
+html[data-design] #portfolio-page .hold-product i,html[data-design] #portfolio-page .hold-allocation li>i,html[data-design] #portfolio-page .hold-meter>i { min-width:0; padding:0; margin:0; border:none; box-shadow:none }
+html[data-design] #portfolio-page .hold-product i { color:inherit; background:transparent }
+html[data-design] #app .v3-detailnav.edition-sections>:is(a,button):is(.active,[aria-pressed=true],[aria-current=location]) { color:var(--on-solid) }
+
+/* Palettes change surfaces and interactive states while each edition keeps its own composition. */
+:root:is([data-design=ink],[data-design=fusion])[data-color-mode=tinted] {
+  --page:var(--xy-paper); --surface:var(--xy-card); --soft:var(--xy-soft); --tint:var(--xy-tint);
+  --ink:var(--xy-ink); --muted:var(--xy-dim); --line:var(--xy-hair); --accent:var(--xy-accent); --on-solid:var(--xy-on-accent);
+  --shadow-ink:rgb(var(--xy-sh-rgb)); --orange:var(--xy-accent);
+  --feature-ink:color-mix(in srgb,var(--xy-accent) 70%,#111722);
+}
+html[data-design=ink][data-color-mode=tinted] .shell>.portal-nav { background:var(--surface); border-color:var(--line) }
+html[data-design=ink][data-color-mode=tinted] .shell>.portal-nav>button { color:var(--muted) }
+html[data-design=ink][data-color-mode=tinted] .shell>.portal-nav>button.active { color:var(--accent); background:var(--tint) }
+html[data-design=ink][data-color-mode=tinted] .ws-rail-title>span { color:var(--on-solid); background:var(--accent) }
+html[data-design=ink][data-color-mode=tinted] :is(.ws-overview,.hold-identity) { color:white; background:var(--feature-ink) }
+html[data-design=ink][data-color-mode=tinted] .ws-overview :is(p,.ws-counts span,.ws-matched>span,.ws-matched small),html[data-design=ink][data-color-mode=tinted] :is(.hold-facts span,.hold-quantity>span) { color:#e4e9ed }
+html[data-design=ink][data-color-mode=tinted] .hold-facts,html[data-design=ink][data-color-mode=tinted] .ws-matched { border-color:#ffffff38 }
+html[data-design=ink][data-color-mode=tinted] .hold-account>span { background:#ffffff24 }
+html[data-design=ink][data-color-mode=tinted] .ws-product-mark { background:var(--tint); color:var(--accent) }
+html[data-design=ink][data-color-mode=tinted] .hold-workspace { --hold-tone-0:var(--accent); --hold-tone-1:color-mix(in srgb,var(--muted) 72%,var(--surface)) }
+html[data-design=fusion][data-color-mode=tinted] .hold-identity { background:linear-gradient(125deg,color-mix(in srgb,var(--feature-ink) 80%,var(--accent)),var(--feature-ink)) }
+html[data-design=fusion][data-color-mode=tinted] :is(.ws-brand-mark,.ws-matched) { background:var(--feature-ink); color:white }
+html[data-design=fusion][data-color-mode=tinted] .ws-matched :is(small,span) { color:#e4e9ed }
+html[data-design=fusion][data-color-mode=tinted] #portfolio-page .hold-row { background:var(--surface) }
+html[data-design=fusion][data-color-mode=tinted] #portfolio-page .hold-row:hover { background:var(--soft) }
+html[data-design=fusion][data-color-mode=tinted] .hold-workspace { --hold-tone-0:var(--accent); --hold-tone-1:var(--xy-dn) }
+html[data-design=fusion][data-color-mode=tinted] #app .edition-sections>:is(.active,[aria-current=location],[aria-pressed=true]) { background:var(--accent); color:var(--on-solid) }
+html[data-design=fusion][data-color-mode=tinted] .ws-fund { background:var(--surface); color:var(--ink) }
+html[data-color-mode=tinted] .hold-error { color:var(--xy-up) }
+.ws-pop:has(.ws-colors) { position:relative }
+@media(max-width:460px){
+  html[data-design] .ws-appearance { gap:4px }
+  html[data-design] .ws-appearance summary { padding:6px 8px; white-space:nowrap }
+  html[data-design] .ws-colors { max-height:clamp(145px,50dvh,320px); overflow:auto }
+}
+
+
+html[data-design=fusion][data-color-mode=tinted] .ws-fund-values { background:var(--soft) }
+
+/* Exact stops from the research portal header in contrast.css. */
+html[data-theme="research-blue"] {
+  --xy-paper:#edf4f9; --xy-card:#fff; --xy-soft:#f0f6fb; --xy-tint:#deecf7; --xy-hair:#d0e0ed;
+  --xy-ink:#142f46; --xy-ink2:#37536b; --xy-dim:#536b7d; --xy-accent:#07589e; --xy-on-accent:white; --xy-sh-rgb:8,58,101;
+  --portal-blue-gradient:linear-gradient(120deg,#003263 0%,#004c94 52%,#0b7bc4 90%,#00b0f0 130%);
+}
+html[data-design=ink][data-theme=research-blue] .shell>header {
+  padding:16px 22px; border:0; border-radius:18px; background:var(--portal-blue-gradient); color:white;
+}
+html[data-design=ink][data-theme=research-blue] header .ws-brand h1 { color:white; font-size:22px }
+html[data-design=ink][data-theme=research-blue] header :is(.ws-brand p,.header-dates dt) { color:#daf0ff }
+html[data-design=ink][data-theme=research-blue] header .header-dates dd { color:white }
+html[data-design=ink][data-theme=research-blue] header :is(#data-refresh-open,.ws-pop>summary) { background:#ffffff14; color:white; border-color:#ffffff58 }
+html[data-design=ink][data-theme=research-blue] .ws-overview,
+html[data-design=ink][data-theme=research-blue] .hold-identity { background:linear-gradient(118deg,#003263,#07589e 77%,#086ca9) }
+
+html[data-design=ink][data-theme=research-blue] .hold-workspace { --hold-tone-0:#07589e; --hold-tone-1:#558985; --hold-tone-2:#976141 }
+@media(max-width:760px) {
+ html[data-design=ink][data-theme=research-blue] .shell>header { padding:12px 13px; gap:9px; border-radius:16px }
+ html[data-design=ink][data-theme=research-blue] header .ws-brand h1 { font-size:17px }
+}
+
+
+/* Xinying portfolio: compact overview with a persistent entry panel. */
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-inline-workspace .hold-overview { grid-template-columns:1fr 1fr; gap:16px }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-inline-workspace :is(.hold-identity,.hold-allocation) { padding:20px 24px }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-inline-workspace .hold-quantity { margin:12px 0 0 }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-inline-workspace .hold-quantity strong { font-size:44px }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-inline-workspace .hold-allocation-body { margin:14px 0 0; gap:22px }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-inline-workspace .hold-ring { width:86px; height:86px }
+.hold-edit-layout { display:grid; grid-template-columns:310px minmax(0,1fr); gap:16px; align-items:start; min-width:0 }
+.hold-inline-editor { min-width:0; padding:18px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); box-shadow:var(--card-shadow) }
+.hold-inline-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-head h3 { margin:0; font:700 17px/1.4 var(--workspace-font); color:var(--ink); border-left:4px solid var(--accent); padding-left:9px }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor button { font:500 12px/1.5 var(--workspace-font); padding:6px 9px; min-height:30px; border:1px solid var(--line); border-radius:9px; background:var(--surface); color:var(--ink); }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .hold-reset { border:0; background:var(--soft); color:var(--muted) }
+.hold-inline-editor .hold-edit-tabs { margin:0 0 12px; padding:4px; border-radius:11px }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor [data-tab] { border:0; background:transparent; font-weight:600 }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor [data-tab][aria-pressed=true] { background:var(--accent); color:var(--on-solid) }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor [hidden] { display:none!important }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .pw-editarea { padding:0; border:0; border-radius:0; background:transparent }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor #pa-input-state { display:none; gap:5px; flex-wrap:wrap; font-size:11px; color:var(--muted); padding-bottom:10px }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .pw-blockhead { margin:0 0 8px; gap:8px }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .pw-blockhead h3 { font-size:13px; margin:0 }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor label { font-size:12px }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor label small { display:block; font-size:11px; margin:3px 0 6px; color:var(--muted) }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor :is(textarea,select,.pw-weight input) { background:var(--soft); color:var(--ink); border:1px solid var(--line); border-radius:9px; font:13px/1.5 var(--workspace-font); box-sizing:border-box }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor textarea { width:100%; height:152px; min-height:100px; padding:10px 12px; line-height:1.75; resize:vertical }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .pw-toolbar { gap:6px; margin-top:8px; flex-wrap:wrap }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor :is(#pw-match-status,#pw-edit-status,#pw-weight-total) { font-size:11px; line-height:1.5; color:var(--muted) }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .pw-applybar { display:flex; flex-direction:column; align-items:stretch; gap:8px; margin:12px 0 0; padding:12px 0 0; border-top:1px solid var(--line) }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor #pa-run { background:var(--accent); color:var(--on-solid); border-color:transparent; padding:9px 14px; font-size:14px; font-weight:650 }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .pw-holdings-editor>.pw-blockhead { flex-wrap:wrap }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .pw-mode { display:flex; width:100%; align-items:center; justify-content:space-between; gap:8px }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .pw-mode select { padding:5px; width:135px }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .pw-entry-head { display:none }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor #pw-entries { display:block; max-height:280px; overflow-y:auto }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .pw-entry { display:grid; grid-template-columns:minmax(0,1fr) 75px; gap:4px 8px; padding:10px 0; min-height:0; border-bottom:1px solid var(--line) }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .pw-entry b { font-size:12px; line-height:1.5 }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .pw-entry small { margin:2px 0 0 }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .pw-entry-type { grid-row:2; font-size:11px; color:var(--muted) }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .pw-weight { grid-row:1/3; grid-column:2; align-self:center }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .pw-weight input { width:100%; padding:7px 19px 7px 4px; font-size:12px }
+html:is([data-design],[data-portfolio-layout]) #portfolio-page .hold-inline-editor .pw-inputbottom { display:flex; gap:6px; justify-content:space-between; margin-top:10px }
+.hold-inline-editor .hold-error { padding:8px 0; font-size:12px; line-height:1.5 }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-inline-workspace .hold-book { padding:20px 24px }
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-inline-workspace .hold-list { column-gap:24px }
+html:is([data-design=xinying],[data-portfolio-layout]) #portfolio-page .hold-inline-workspace .hold-row { min-height:98px; gap:10px }
+@media(max-width:1250px){
+ .hold-edit-layout { grid-template-columns:280px minmax(0,1fr) }
+ html:is([data-design=xinying],[data-portfolio-layout]) .hold-inline-workspace .hold-list { grid-template-columns:1fr }
+ html:is([data-design=xinying],[data-portfolio-layout]) #portfolio-page .hold-inline-workspace .hold-row { min-height:79px }
+}
+@media(max-width:760px){
+ .hold-edit-layout { grid-template-columns:minmax(0,1fr) }
+ html:is([data-design=xinying],[data-portfolio-layout]) .hold-inline-workspace .hold-overview { grid-template-columns:minmax(0,1fr) }
+ html:is([data-design=xinying],[data-portfolio-layout]) .hold-inline-workspace :is(.hold-identity,.hold-allocation,.hold-book) { padding:16px }
+ html:is([data-design=xinying],[data-portfolio-layout]) .hold-inline-workspace .hold-quantity strong { font-size:36px }
+ html:is([data-design=xinying],[data-portfolio-layout]) #portfolio-page .hold-inline-workspace .hold-row { min-height:85px }
+}
+
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input .hold-inline-editor #pa-input { height:124px; min-height:100px; margin:0; }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input .hold-inline-editor #pw-editor>.pw-blockhead { margin:0; justify-content:flex-end; height:23px; }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input .hold-inline-editor #pw-editor>.pw-blockhead h3 { display:none; }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input .hold-inline-editor #pw-editor>label { margin-top:-22px; margin-bottom:7px; padding-right:38px; pointer-events:none; }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input .hold-inline-editor #pw-editor>label small { display:inline; margin-left:4px; }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input .hold-inline-editor .pw-editarea { margin:0; }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input .hold-inline-editor #pw-match-status { min-height:0; margin-top:6px; }
+
+/* Keep entry actions visible while long holding lists scroll inside the cards. */
+html:is([data-design=xinying],[data-portfolio-layout]) .hold-edit-layout { align-items:stretch; }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input :is(.hold-inline-editor,.hold-book) { display:flex; flex-direction:column; height:420px; min-height:0; box-sizing:border-box; }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input :is(.hold-inline-head,.hold-edit-tabs,.hold-book-head) { flex-shrink:0; }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input .hold-inline-body { flex:1; min-height:0; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#a9bfd2 transparent; }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input .hold-list { flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; align-content:start; margin:0; padding-right:6px; scrollbar-gutter:stable; scrollbar-width:thin; scrollbar-color:#a9bfd2 transparent; }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input .hold-list:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input .hold-inline-editor>.pw-applybar { flex-shrink:0; display:flex; flex-direction:column; align-items:flex-end; gap:7px; margin:12px 0 0; padding:12px 0 0; border-top:1px solid var(--line); }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input #pw-edit-status { width:100%; font-size:12px; color:var(--muted); }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input #pw-edit-status:empty { display:none; }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input .hold-inline-editor #pa-run { flex:none; width:auto; min-width:128px; min-height:40px; padding:9px 22px; border:0; border-radius:11px; background:var(--accent); color:var(--on-solid); font:650 14px/1.5 var(--workspace-font); }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input #pa-run:disabled { opacity:.6; cursor:wait; }
+
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input .hold-submit-row { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; }
+html:is([data-design=xinying],[data-portfolio-layout]) #pw-input .hold-submit-row #pa-demo { border:0; background:transparent; color:var(--accent); padding:6px 0; white-space:nowrap; }

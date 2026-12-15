@@ -1,0 +1,31 @@
+:root[data-design=xinying]{--workspace-font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--page:var(--xy-paper);--surface:var(--xy-card);--soft:var(--xy-soft);--ink:var(--xy-ink);--muted:var(--xy-dim);--accent:var(--xy-accent);--on-solid:var(--xy-on-accent);--tint:var(--xy-tint);--line:var(--xy-hair);--shadow-ink:rgb(var(--xy-sh-rgb));--card-shadow:0 1px 2px rgba(var(--xy-sh-rgb),.07),0 14px 34px -20px rgba(var(--xy-sh-rgb),.34);--radius:18px}
+html[data-design=xinying] body{background:radial-gradient(ellipse at 50% 0,var(--xy-halo) 0,transparent 65%) fixed,var(--page)}
+html[data-design=xinying] .shell{max-width:1400px}
+html[data-design=xinying] .shell>header{border-bottom:1px solid var(--line)}
+html[data-design=xinying] .shell>.portal-nav{padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--page);box-shadow:none}
+html[data-design=xinying] .shell>.portal-nav>button{flex:0 0 auto;padding:8px 12px}
+html[data-design=xinying] .shell>.portal-nav>button.active{color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--xy-on-line)}
+.ws-screen-head{display:grid;grid-template-columns:1.02fr 1fr;gap:14px;align-items:stretch}
+.ws-overview,html[data-design=xinying] #app .ws-screen-head>.sv3-filters{padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--card-shadow);margin:0}
+.ws-overview{display:grid;grid-template-columns:minmax(140px,.9fr) minmax(0,1.1fr);gap:8px 14px;align-items:end}.ws-overview-title{grid-column:1/-1}.ws-overview-title h2,.ws-quick-title h3,.ws-results-head h3{display:flex;align-items:center;gap:8px;font-size:17px!important;font-weight:650!important;letter-spacing:.01em}
+.ws-overview-title h2:before,.ws-quick-title h3:before,.ws-results-head h3:before{content:"";width:3px;height:15px;border-radius:3px;background:var(--accent)}
+.ws-overview-title p{font-size:13px}.ws-matched strong{font-size:clamp(39px,4.3vw,56px);font-weight:800;line-height:1.03;letter-spacing:-.03em;color:var(--accent)}.ws-matched small{display:block;margin-top:2px}.ws-matched>span{color:var(--accent);font-weight:650;margin-bottom:4px}
+.ws-counts{grid-template-columns:1fr;gap:0;background:var(--soft);border-radius:12px;padding:4px 12px}.ws-counts>div{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--xy-hair2)}.ws-counts>div:last-child{border:0}.ws-counts>div>span{font-size:12px}.ws-counts strong{margin:0;font-size:16px}
+.ws-quick-title{margin-bottom:15px}.ws-quick-row{padding:7px 0;border-bottom:1px solid var(--xy-hair2);margin:0}.ws-quick-row:last-child{border:0}.ws-quick-row button{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:4px 11px}.ws-quick-row button[aria-pressed=true]{background:var(--tint);color:var(--accent);border-color:var(--xy-on-line)}
+html[data-design=xinying] .sv3-search{background:var(--surface);border-radius:24px}.ws-menu{box-shadow:0 1px 2px rgba(var(--xy-sh-rgb),.08),0 24px 52px -24px rgba(var(--xy-sh-rgb),.44)}
+html[data-design=xinying] .sv3-active button{border:1px solid var(--xy-on-line)}html[data-design=xinying] .ws-filter-sheet .sv3-chip.selected{color:var(--accent);background:var(--tint);border-color:var(--xy-on-line)}
+html[data-design=xinying] dialog.ws-filter-sheet{inset:0;margin:auto;border-radius:18px;max-height:80dvh}.ws-grip{display:none}.ws-sheet-top{padding-top:16px}
+html[data-design=xinying] .sv3-table :is(td,th){padding-block:11px}html[data-design=xinying] .sv3-table th button{font-weight:600}
+@media(max-width:900px){.ws-overview{grid-template-columns:1fr}.ws-overview-title{grid-column:1}.ws-counts{grid-template-columns:repeat(3,1fr);padding:6px}.ws-counts>div{display:block;text-align:center;border:0}.ws-matched small{display:inline}}
+@media(max-width:760px){.ws-screen-head{grid-template-columns:1fr;gap:10px}.ws-overview{grid-template-columns:1fr auto;align-items:center}.ws-overview-title{grid-column:1}.ws-matched{grid-column:2;grid-row:1}.ws-matched small{display:block}.ws-counts{grid-column:1/-1}.ws-matched strong{font-size:36px}.ws-overview-title p{max-width:15em}.ws-quick-title{margin-bottom:7px}html[data-design=xinying] dialog.ws-filter-sheet{inset:auto 0 0;margin:0 auto;max-height:87dvh;border-radius:18px 18px 0 0}}
+html[data-design=xinying] #app :is(.v3-sectionhead h2,.de-card-head h3,.research-toolbar h3,.pa-section-head h2){font-weight:650}
+html[data-design=xinying] #app :is(.pk-page .panel h2,.de-card-head h3,.research-toolbar h3,.rd-titlebar h3,.research-builder-head h3,.personal-sectionhead h2)::before{content:"";display:inline-block;vertical-align:-2px;margin-right:8px;min-width:3px;width:3px;height:15px;border-radius:3px}
+html[data-design=xinying] #app .pa-section-head h2>i{font-size:0;width:3px;min-width:3px;height:15px;border-radius:3px}
+html[data-design=xinying] #app .v3-fundhero{position:relative;display:grid;align-items:start;grid-template-columns:minmax(75px,1fr) minmax(0,4fr) minmax(110px,1fr);gap:12px;padding:24px 20px}
+html[data-design=xinying] #app .v3-fundhero .v3-ratinghero{justify-self:start;min-width:68px;width:auto;align-self:start;border-radius:12px;padding:8px 12px}
+html[data-design=xinying] #app .v3-fundhero .v3-ratinghero strong{font-size:28px}
+html[data-design=xinying] #app .v3-fundidentity{text-align:center}
+html[data-design=xinying] #app .v3-fundidentity :is(.v3-fundtitle,.v3-fundprofile,.v3-class-ranks,.v3-badges,.v3-fundoperations){justify-content:center}
+html[data-design=xinying] #app .v3-fundprofile>span{padding:3px 10px;border:1px solid var(--line);border-radius:20px;background:var(--soft);color:var(--muted)}
+html[data-design=xinying] #app .v3-scorestrip{gap:10px}html[data-design=xinying] #app .v3-scorecard{border:1px solid var(--line);border-radius:14px;background:var(--soft);box-shadow:none}
+@media(max-width:760px){html[data-design=xinying] #app .v3-fundhero{grid-template-columns:1fr;padding:15px;gap:8px}html[data-design=xinying] #app .v3-fundhero .v3-ratinghero{justify-self:center}html[data-design=xinying] #app .v3-heroactions{justify-content:center;flex-wrap:wrap}}

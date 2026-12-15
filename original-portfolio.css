@@ -1,0 +1,26 @@
+/* Original blue portal: holdings component and main panel elevation. */
+html:not([data-design]) #pw-input {
+ --workspace-font:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+ --surface:#fff;--soft:#f0f6fb;--tint:#deecf7;--ink:#17344c;--muted:#617990;--line:#d0e0ed;--accent:#07589e;--on-solid:#fff;
+ --radius:20px;--card-shadow:0 2px 4px rgba(20,40,65,.10),0 16px 30px -18px rgba(20,40,65,.30);
+ --hold-tone-0:#07589e;--hold-tone-1:#ae8653;--hold-tone-2:#47938b;--hold-tone-3:#7c83b7;--hold-tone-4:#a87366;
+ font-family:var(--workspace-font);font-variant-numeric:tabular-nums;
+}
+html:not([data-design]) #pw-input .ws-icon { display:inline-block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
+html:not([data-design]) #pw-input .hold-edit-tabs { display:flex;gap:4px;background:var(--soft); }
+html:not([data-design]) #pw-input .hold-edit-tabs>button { flex:1; }
+html:not([data-design]) #pw-input .hold-row { cursor:pointer; }
+html:not([data-design]) #pw-input .hold-row:focus-visible { outline:2px solid var(--accent);outline-offset:-2px; }
+html:not([data-design]) #pw-input :is(.hold-product i,.hold-meter i,.hold-allocation li>i) { min-width:0;padding:0;margin:0;border:0;box-shadow:none; }
+html:not([data-design]) #pw-input .hold-product i { background:transparent;color:inherit; }
+html:not([data-design]) #pw-input .hold-ring small { line-height:1.3; }
+html:not([data-design]) #pw-input .hold-weight i { min-width:0; }
+html:not([data-design]) #pw-input .hold-error { color:#b8332c; }
+html:not([data-design]) #app :is(.panel,.v3-panel,.v3-fundhero,.sv3-filters,.sv3-results,.research-builder,.research-filters,.de-chart-card,.pa-section) {
+ border-radius:20px;box-shadow:0 2px 4px rgba(20,40,65,.08),0 16px 30px -18px rgba(20,40,65,.28);
+}
+@media(max-width:760px){
+ html:not([data-design]) #pw-input .hold-list { grid-template-columns:minmax(0,1fr); }
+ html:not([data-design]) #pw-input .hold-book>.pw-applybar { flex-wrap:wrap; }
+ html:not([data-design]) #pw-input .hold-product strong { font-size:14px; }
+}

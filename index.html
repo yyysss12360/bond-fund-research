@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#085baf">
+<title>债券基金研究与评价</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230758aa'/%3E%3Cpath d='M6 22L13 14L18 18L26 8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<script>
+ const openingMonitor = location.hash === '#monitor';
+ const first = document.createElement('link');
+ first.rel = 'preload'; first.as = 'fetch'; first.crossOrigin = 'anonymous';
+ first.href = openingMonitor ? 'pro-data/monitor.bin?rev=20261215_151448_516619' : 'pro-data/catalog.bin?rev=20261215_151448_516619';
+ document.head.append(first);
+</script>
+<link rel="modulepreload" href="app.js?v=20261215_151448_516619">
+<link rel="stylesheet" href="portal.css?v=20261215_151448_516619">
+</head>
+<body class="portal-pro">
+<a class="skip" href="#content">跳至主要内容</a>
+<div class="shell">
+<header class="mast">
+ <div class="brand">
+  <svg viewBox="0 0 42 42" width="41" height="41" aria-hidden="true"><path d="M3 31 12 17 21 22 33 5M19 37 38 11" stroke="white" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="m6 37 8-10" stroke="#61e6de" stroke-linecap="round" stroke-width="4"/></svg>
+  <div><h1>债券基金研究与评价</h1><small>BOND FUND RESEARCH</small></div>
+ </div>
+ <div class="stamp"><dl class="header-dates"><div><dt>净值日期</dt><dd><time data-header-date="nav_date">—</time></dd></div><div><dt>评分日期</dt><dd><time data-header-date="score_date">—</time></dd></div></dl></div>
+</header>
+<nav class="portal-nav" aria-label="主要模块">
+ <button data-view="screen" class="active">基金筛选</button>
+ <button data-view="detail">基金评价</button>
+ <button data-view="pk">基金对比 <i id="pkcount">0</i></button>
+ <button data-view="portfolio" aria-label="投资组合跟踪分析">投资组合<span class="nav-extend">跟踪分析</span></button>
+ <button data-view="environment" aria-label="久期与风险偏好选基">久期与<span class="nav-extend">风险偏好</span>选基</button>
+ <button data-view="research" aria-label="因子研究与回测">因子<span class="nav-extend">研究与</span>回测</button>
+</nav>
+<div id="content" tabindex="-1"></div>
+<main id="app"><div class="panel pro-loading" role="status">正在载入基金数据…</div></main>
+<footer>债券基金研究与评价 <button id="method">指标定义</button></footer>
+</div>
+<dialog id="modal"><button id="closemodal" class="close">关闭 ×</button><div id="modalbody"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="editions/workspace.js"></script>
+<script src="editions/module-views.js"></script>
+<script type="module" src="app.js?v=20261215_151448_516619"></script>
+<script type="module" src="data-refresh.js?v=20261215_151448_516619"></script>
+</body>
+</html>
