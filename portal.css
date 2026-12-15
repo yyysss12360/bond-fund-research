@@ -1960,4 +1960,21 @@ body{ -webkit-text-size-adjust:100%; text-size-adjust:100% }
   .portal-pro .portal-nav::-webkit-scrollbar{display:none}
   .portal-pro input[type=search],.portal-pro input[type=text]{font-size:16px}
 }
+.portal-pro .mast #daily-public{padding:6px 12px;background:#ffffff15;border:1px solid #ffffff85;color:#fff;border-radius:7px;display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font-weight:600;line-height:22px;font-size:14px}
+.portal-pro .mast #daily-public:hover,.portal-pro .mast #daily-public:focus-visible{background:#fff;color:#0856a5}
+#daily-public span{font-size:20px;line-height:18px}
+.sv3-table-actions{scroll-margin-top:90px}
+.public-quote-bar{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin:7px 0 10px;min-height:30px;font-size:13px;flex-wrap:wrap;color:#365675}
+.public-quote-bar button{font-size:13px;padding:4px 11px;background:#f4f9ff;border:1px solid #bdd4ed;color:#0c58a6;border-radius:6px}
+.public-quote-line{color:#085baf;font-weight:650;margin:5px 0 4px;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.5}
+.sv3-table .sv3-col-quote_date{min-width:102px;font-variant-numeric:tabular-nums}
+.sv3-table :is(.sv3-col-quote_unit,.sv3-col-quote_acc,.sv3-col-quote_daily){min-width:84px;font-variant-numeric:tabular-nums}
+.q-pos{color:#b82e46}.q-neg{color:#12815c}
+@media (max-width:760px){
+ .portal-pro .shell .mast .stamp{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+ .portal-pro .mast #daily-public{padding:4px 10px;font-size:13px;gap:5px}
+ .portal-pro .shell .mast dl.header-dates{gap:12px}
+ .public-quote-bar{justify-content:space-between;gap:5px;font-size:12px}
+ .public-quote-line{font-size:14px}
+}
 

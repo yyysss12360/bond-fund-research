@@ -1,6 +1,6 @@
 // The public edition reads dated data files only. Account, filter and portfolio state stay on this device.
 const root = new URL('./', import.meta.url);
-const version = '20261215_151448_516619';
+const version = globalThis.document?.documentElement.dataset.version || '20261215_151448_516619';
 const nativeFetch = globalThis.fetch.bind(globalThis);
 const reply = (data, status=200) => new Response(JSON.stringify(data), {
   status, headers:{'Content-Type':'application/json; charset=utf-8', 'X-Snapshot':version}
@@ -48,7 +48,6 @@ export async function portalFetch(input,options={}){
   const url=new URL(input,root),q=url.searchParams;
   if(url.origin!==root.origin)throw Error('数据地址无效');
   const path=decodeURIComponent(url.pathname.startsWith(root.pathname)?url.pathname.slice(root.pathname.length):url.pathname.slice(1));
-  if(path==='api/portal/status')return reply({run_id:version,catalog_version:version,monitor_version:version,presentation_ready:true});
   if(path==='api/portfolio/candidates'){
     const ids=[...new Set((q.get('ids')||'').split(','))];
     candidates??=json('pro-data/candidates.json',options).catch(e=>{candidates=null;throw e});
@@ -59,4 +58,3 @@ export async function portalFetch(input,options={}){
   if(path.startsWith('api/'))return reply({error:'该操作需在研究工作台运行。'},405);
   return readPack(path,options);
 }
-

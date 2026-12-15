@@ -1,3 +1,4 @@
+import {refreshQuotes,shareQuotes} from './quotes.js';
 import {inBatches} from './public-reader.js';
 import {rememberPage,enterPage,restorePage} from './page-position.js';
 let navigationEpoch=0;
@@ -171,7 +172,7 @@ function showLimits(f){
 }
 function showShares(f){
 const quotes=f.profile_extra?.share_nav||{};
-const navRows=f.shares.flatMap(s=>(quotes[s.code]||[]).slice().reverse().map(([date,unit,acc])=>`<tr><td>${esc(s.name)}<small>${esc(s.code)}</small></td><td>${esc(date)}</td><td>${num(unit,4)}</td><td>${num(acc,4)}</td></tr>`)).join('');
+const navRows=f.shares.flatMap(s=>shareQuotes(s.code,quotes[s.code]||[]).slice().reverse().map(([date,unit,acc])=>`<tr><td>${esc(s.name)}<small>${esc(s.code)}</small></td><td>${esc(date)}</td><td>${num(unit,4)}</td><td>${num(acc,4)}</td></tr>`)).join('');
 const navTable=navRows?`<h3>各份额最近两次净值</h3><div class="tablewrap"><table><thead><tr><th>基金份额</th><th>净值日</th><th>单位净值</th><th>累计净值</th></tr></thead><tbody>${navRows}</tbody></table></div>`:'';
 const feeNames={management_fee:'管理费',custodian_fee:'托管费',sales_service_fee:'销售服务费',subscription_fee:'申购费',purchase_fee:'认购费',redemption_fee:'赎回费',subscribe_fee:'申购费',redeem_fee:'赎回费'};
 $('#modalbody').innerHTML=`<h2>份额差异与费率</h2><p class="muted">${channelSource()}</p>${channelTable(f.shares)}${navTable}<p class="muted">费率档位按份额列示，资料查询日为 2026-11-15。</p>${f.shares.map(s=>`<h3>${esc(s.name)} · ${esc(s.code)}</h3><details><summary>查看 ${s.fees.length} 个费率档位</summary><div class="tablewrap"><table><thead><tr><th>费用</th><th>渠道 / 收费</th><th>比例 / 固定金额（元）</th><th>金额下限～上限 / 万元</th><th>持有天数下限～上限</th></tr></thead><tbody>${s.fees.map(v=>`<tr><td>${esc(feeNames[v.fee_type]||v.fee_type)}</td><td>${v.market_type==='otc'?'场外':'场内'} / ${v.charge_type==='front'?'前端':'后端'}</td><td>${pct(v.fee_ratio)} / ${num(v.fee_value)}</td><td>${num(v.inv_floor)}～${num(v.inv_cap)}</td><td>${num(v.holding_period_floor)}～${num(v.holding_period_cap)}</td></tr>`).join('')}</tbody></table></div></details>`).join('')}`;$('#modal').showModal()}
@@ -248,3 +249,15 @@ function ensureCatalog(){
 let displayedRun,monitorVersion,monitorRun;
 $('#pkcount').textContent=basket.size;
 routeFromHash().catch(busyError);
+
+document.getElementById('daily-public').onclick=async()=>{
+ if(view!=='screen')await navigate('screen');
+ const preset=document.getElementById('preset');
+ if(!preset)return;
+ preset.value='最新净值';preset.dispatchEvent(new Event('change'));
+ document.querySelector('.sv3-table-actions')?.scrollIntoView({block:'start'});
+};
+function checkLatest(){if(!document.hidden)refreshQuotes()}
+document.addEventListener('visibilitychange',checkLatest);
+if(document.readyState==='complete')checkLatest();
+else window.addEventListener('load',checkLatest,{once:true});
