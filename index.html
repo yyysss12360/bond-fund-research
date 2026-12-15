@@ -8,14 +8,29 @@
 <meta name="theme-color" content="#085baf">
 <title>债券基金研究与评价</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230758aa'/%3E%3Cpath d='M6 22L13 14L18 18L26 8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="modulepreload" href="catalog-wire.js">
+<link rel="modulepreload" href="public-reader.js">
+<link rel="modulepreload" href="resources.js">
+<link rel="modulepreload" href="page-position.js">
+<link rel="modulepreload" href="sharpe-protocol.js">
+<link rel="modulepreload" href="fund-match.js">
+<link rel="modulepreload" href="screener.js">
+<link rel="modulepreload" href="ratings.js">
+<link rel="modulepreload" href="tag-hints.js">
+<link rel="modulepreload" href="recent-tracking.js">
+<link rel="modulepreload" href="pagination.js">
+<link rel="modulepreload" href="duration-definitions.js">
+<link rel="modulepreload" href="fund-search.js">
+<link rel="modulepreload" href="selection-history.js">
+<link rel="modulepreload" href="quotes.js">
 <script>
  const openingMonitor = location.hash === '#monitor';
  const first = document.createElement('link');
- first.rel = 'preload'; first.as = 'fetch'; first.crossOrigin = 'anonymous';
- first.href = openingMonitor ? 'pro-data/monitor.bin?rev=20261215_151448_516619' : 'pro-data/catalog.bin?rev=20261215_151448_516619';
+ first.rel = 'preload'; first.as = 'fetch'; first.fetchPriority='low'; first.crossOrigin = 'anonymous';
+ first.href = openingMonitor ? 'pro-data/monitor.bin?rev=20261215_151448_516619' : 'pro-data/screen.bin?rev=20261215_151448_516619';
  document.head.append(first);
 </script>
-<link rel="modulepreload" href="app.js?v=20261215_151448_516619">
+<link rel="modulepreload" href="app.js?v=20261215_151448_516619-periods">
 <link rel="stylesheet" href="portal.css?v=20261215_151448_516619">
 </head>
 <body class="portal-pro">
@@ -44,7 +59,7 @@
 <div id="toast" role="status"></div>
 <script src="editions/workspace.js"></script>
 <script src="editions/module-views.js"></script>
-<script type="module" src="app.js?v=20261215_151448_516619"></script>
+<script type="module" src="app.js?v=20261215_151448_516619-periods"></script>
 <script type="module" src="data-refresh.js?v=20261215_151448_516619"></script>
 </body>
 </html>

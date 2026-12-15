@@ -1,4 +1,5 @@
 import {refreshQuotes,shareQuotes} from './quotes.js';
+import {unpackCatalog,addPeerMetrics} from './catalog-wire.js';
 import {inBatches} from './public-reader.js';
 import {rememberPage,enterPage,restorePage} from './page-position.js';
 let navigationEpoch=0;
@@ -15,7 +16,7 @@ let DATA,F=[],byId=new Map(),view='',chosen=null,screener,requestId=0,cache=new 
 const restoredBasket=readLocal('bond-pk-v1',[]);
 let basket=new Set(Array.isArray(restoredBasket)?restoredBasket.filter(v=>typeof v==='string').slice(0,5):[]);
 let catalogPromise, awaitingView=0, monitorSeed=null;
-const detailModule=()=>import('./detail.js');
+const detailModule=()=>import('./detail.js?v=periods-open');
 const pendingLabel=text=>{ $('#app').innerHTML='<div class="panel pro-loading" role="status">'+esc(text)+'</div>' };
 function busyError(err){showFailure($('#app'),err,()=>location.reload())}
 window.addEventListener('portal-storage-error',()=>toast('本机存储空间不足或受限，请导出记录留存。'));
@@ -67,7 +68,7 @@ async function navigate(v){
  if(!['screen','monitor'].includes(v)){
    pendingLabel('正在加载…');
    const warm={detail:detailModule,pk:()=>import('./pk.js'),research:()=>import('./research.js'),portfolio:()=>import('./diagnostic.js')};
-   await Promise.all([warm[v]?.(),v==='detail'&&!chosen?null:loadRiskFree(),
+   await Promise.all([['detail','pk','portfolio'].includes(v)?loadPeerMetrics():null,warm[v]?.(),v==='detail'&&!chosen?null:loadRiskFree(),
       v==='detail'&&chosen?load(chosen):null]);
    if(epoch!==navigationEpoch)return;
  }
@@ -88,7 +89,7 @@ async function openEntity(type,id){
  document.querySelectorAll('nav button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===(entitySource==='pk'?'pk':'detail')));
  markActive(entitySource==='pk'?'pk':'detail');
  pendingLabel('正在载入管理信息…');
- try{const [{mountEntity}]=await Promise.all([import('./entity-profiles.js'),loadRiskFree()]);
+ try{const [{mountEntity}]=await Promise.all([import('./entity-profiles.js'),loadRiskFree(),loadPeerMetrics()]);
  if(epoch===navigationEpoch)await mountEntity({...context(),sourceFund:chosen,sourceView:entitySource},type,id);
  }catch(error){if(epoch===navigationEpoch)showFailure($('#app'),error,()=>openEntity(type,id))}
  if(epoch===navigationEpoch)restorePage(key,()=>epoch===navigationEpoch);
@@ -224,8 +225,14 @@ async function renderEnvironment(){
 }
 
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(b.dataset.view===view)return;navigate(b.dataset.view);});$('#closemodal').onclick=()=>$('#modal').close();$('#method').onclick=()=>{$('#modalbody').innerHTML='<h2>指标定义</h2><p><b>收益分 P：</b>前30%周领先频率与截尾超额均值等权合成。</p><p><b>综合分 R：</b>收益分经同类稳健β调整后，对残差重新排名。</p><p><b>风险分 Q：</b>75%低总波动与25%低绝对下行波动，高分表示相对稳健。</p><p><b>同类：</b>纯债按利率型、信用型分组；一级债基单独分组。</p>';$('#modal').showModal()};
+let peersReady;
+function loadPeerMetrics(){
+ if(!peersReady)peersReady=readJSON('pro-data/peers.json',{timeout:60000})
+  .then(extra=>addPeerMetrics(DATA,extra)).catch(error=>{peersReady=null;throw error;});
+ return peersReady;
+}
 async function prepareCatalog(){
- const {data:catalog,version}=await resource('pro-data/catalog.json');
+ const {data:wire,version}=await resource('pro-data/screen.json',{timeout:60000});const catalog=unpackCatalog(wire);
  catalog.generation=version;
  const channel=catalog.channel;
  channel.date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(channel.observed_at));
