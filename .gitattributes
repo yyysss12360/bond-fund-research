@@ -1,0 +1,7 @@
+*.bin binary
+*.pack binary
+*.otf binary
+*.png binary
+*.js text eol=lf
+*.html text eol=lf
+*.css text eol=lf
