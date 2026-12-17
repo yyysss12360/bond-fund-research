@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-version="20261216_091944_371572">
+<html lang="zh-CN" data-version="20261217_164705_768207">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,13 +8,14 @@
 <meta name="theme-color" content="#085baf">
 <title>债券基金研究与评价</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230758aa'/%3E%3Cpath d='M6 22L13 14L18 18L26 8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<script type="importmap">{"imports":{"./quotes.js":"./quotes.js?v=header","./screener.js":"./screener.js?v=header"}}</script>
 <link rel="modulepreload" href="catalog-wire.js">
 <link rel="modulepreload" href="public-reader.js">
 <link rel="modulepreload" href="resources.js">
 <link rel="modulepreload" href="page-position.js">
 <link rel="modulepreload" href="sharpe-protocol.js">
 <link rel="modulepreload" href="fund-match.js">
-<link rel="modulepreload" href="screener.js">
+<link rel="modulepreload" href="screener.js?v=header">
 <link rel="modulepreload" href="ratings.js">
 <link rel="modulepreload" href="tag-hints.js">
 <link rel="modulepreload" href="recent-tracking.js">
@@ -22,16 +23,16 @@
 <link rel="modulepreload" href="duration-definitions.js">
 <link rel="modulepreload" href="fund-search.js">
 <link rel="modulepreload" href="selection-history.js">
-<link rel="modulepreload" href="quotes.js">
+<link rel="modulepreload" href="quotes.js?v=header">
 <script>
  const openingMonitor = location.hash === '#monitor';
  const first = document.createElement('link');
  first.rel = 'preload'; first.as = 'fetch'; first.fetchPriority='low'; first.crossOrigin = 'anonymous';
- first.href = openingMonitor ? 'pro-data/monitor.bin?rev=20261216_091944_371572' : 'pro-data/screen.bin?rev=20261216_091944_371572';
+ first.href = openingMonitor ? 'pro-data/monitor.bin?rev=20261217_164705_768207' : 'pro-data/screen.bin?rev=20261217_164705_768207';
  document.head.append(first);
 </script>
-<link rel="modulepreload" href="app.js?v=20261216_091944_371572-periods">
-<link rel="stylesheet" href="portal.css?v=20261216_091944_371572">
+<link rel="modulepreload" href="app.js?v=20261217_164705_768207-periods">
+<link rel="stylesheet" href="portal.css?v=20261217_164705_768207">
 </head>
 <body class="portal-pro">
 <a class="skip" href="#content">跳至主要内容</a>
@@ -41,8 +42,26 @@
   <svg viewBox="0 0 42 42" width="41" height="41" aria-hidden="true"><path d="M3 31 12 17 21 22 33 5M19 37 38 11" stroke="white" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="m6 37 8-10" stroke="#61e6de" stroke-linecap="round" stroke-width="4"/></svg>
   <div><h1>债券基金研究与评价</h1><small>BOND FUND RESEARCH</small></div>
  </div>
- <div class="stamp"><dl class="header-dates"><div><dt>业绩截至</dt><dd><time data-header-date="nav_date">—</time></dd></div><div><dt>评分日期</dt><dd><time data-header-date="score_date">—</time></dd></div></dl><button type="button" id="daily-public">最新净值 <span aria-hidden="true">›</span></button></div>
+ <div class="stamp"><dl class="header-dates"><div><dt>业绩截至</dt><dd><time data-header-date="nav_date">—</time></dd></div><div><dt>评分日期</dt><dd><time data-header-date="score_date">—</time></dd></div></dl>
+ <div class="nav-actions">
+  <button type="button" id="public-quote-refresh" title="重新查询天天基金披露的净值"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/></svg><span>刷新净值</span></button>
+  <button type="button" id="update-info" aria-haspopup="dialog" aria-controls="update-panel"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v1m0 4v5"/></svg>数据更新情况</button>
+ </div></div>
 </header>
+<div id="quote-result" role="status" hidden></div>
+<dialog id="update-panel" aria-labelledby="update-title">
+ <form method="dialog"><h2 id="update-title">数据更新情况</h2><button aria-label="关闭" autofocus>×</button></form>
+ <section><h3>最新净值</h3><strong id="public-quote-state" role="status">查询最新披露…</strong>
+ <p id="quote-time"></p>
+ <button type="button" id="daily-public">查看最新净值表 <span aria-hidden="true">→</span></button></section>
+ <section><h3>已发布的研究数据</h3><p id="research-state">正在读取…</p>
+ <dl><div><dt>业绩截至</dt><dd><time data-header-date="nav_date">—</time></dd></div>
+ <div><dt>高频久期</dt><dd><time data-header-date="duration_date">—</time></dd></div>
+ <div><dt>完整周评分</dt><dd><time data-header-date="score_date">—</time></dd></div></dl>
+ <p>研究数据生成时间（北京时间）<br><time id="research-time">—</time></p>
+ <p>刷新净值仅查询天天基金披露的最新数据。业绩和久期随研究版本发布，评分按完整周更新。</p>
+ <button type="button" id="new-release" hidden>发现新版研究数据，重新加载</button></section>
+</dialog>
 <nav class="portal-nav" aria-label="主要模块">
  <button data-view="screen" class="active">基金筛选</button>
  <button data-view="detail">基金评价</button>
@@ -59,7 +78,7 @@
 <div id="toast" role="status"></div>
 <script src="editions/workspace.js"></script>
 <script src="editions/module-views.js"></script>
-<script type="module" src="app.js?v=20261216_091944_371572-periods"></script>
-<script type="module" src="data-refresh.js?v=20261216_091944_371572"></script>
+<script type="module" src="app.js?v=20261217_164705_768207-periods"></script>
+<script type="module" src="data-refresh.js?v=20261217_164705_768207"></script>
 </body>
 </html>

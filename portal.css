@@ -1623,12 +1623,13 @@ html body.portal-pro #app .v3-fundhero{padding:16px 18px;gap:18px;grid-template-
 .portal-pro #app .pk-picker :is(input,button){padding:6px 11px;font-size:14px;height:36px;min-height:0;border-radius:6px;line-height:22px}
 .portal-pro #app .pk-picker #pk-return{margin-top:27px}
 .portal-pro #app .pk-cards{gap:12px}
-.portal-pro #app .pk-cards article{background:white;border-radius:10px;border:1px solid #dae5ef;border-top:3px solid var(--fund-color);box-shadow:none;padding:13px 16px;min-height:0}
+/* Keep the original fund-color gradient from evaluation-cards.css. */
+.portal-pro #app .pk-cards article{padding:13px 16px;min-height:0}
 .portal-pro #app .pk-cards .pk-grade{float:left;margin-right:10px;padding:2px 7px;font-size:14px;line-height:22px}
 .portal-pro #app .pk-cards h3{margin:0 28px 4px 0;line-height:26px;font-size:16px}
 .portal-pro #app .pk-cards h3 button{font-size:15px;padding:0;line-height:26px;text-align:left}
 .portal-pro #app .pk-cards article>p{clear:left;margin:0 0 9px;color:#59718c;font-size:12px}
-.portal-pro #app .pk-cards article>div{border-top:1px solid #e5edf5;padding-top:8px}
+.portal-pro #app .pk-cards article>div{border-top:1px solid #2848681f;padding-top:8px}
 .portal-pro #app .pk-cards article .pk-value{margin-top:2px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px;font-size:17px}
 .portal-pro #app .pk-card .pk-remove,.portal-pro #app .pk-cards article .pk-remove{top:9px;right:10px;font-size:16px}
 .portal-pro #app .pk-legend{margin:9px 0 12px}
@@ -1839,7 +1840,8 @@ html body.portal-pro #app .environment-page .market-workspace-nav.pro-sections b
 .portal-pro .refresh-dialog .refresh-actions .primary{background:#1165b8}
 .portal-pro .refresh-dialog .refresh-actions{flex-wrap:wrap;margin-top:17px;align-items:center}
 .portal-pro .refresh-dialog #refresh-issues{margin-right:auto;border:none;background:transparent;padding-inline:0;color:var(--link,#1262ae)}
-.portal-pro .refresh-scope{display:flex;align-items:baseline;justify-content:space-between;margin:13px 0 19px;gap:5px;flex-wrap:wrap}
+.portal-pro .refresh-scope{display:flex;align-items:baseline;justify-content:space-between;margin:13px 0 8px;gap:5px;flex-wrap:wrap}
+.portal-pro .refresh-method{margin:0 0 16px;color:var(--soft);font-size:13px;line-height:1.65}
 .portal-pro .refresh-scope div{display:flex;align-items:baseline;gap:6px}
 .portal-pro .refresh-scope dt,.portal-pro .refresh-elapsed{font-size:13px;color:var(--soft)}
 .portal-pro .refresh-scope dd{margin:0;color:var(--ink);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -1960,20 +1962,54 @@ body{ -webkit-text-size-adjust:100%; text-size-adjust:100% }
   .portal-pro .portal-nav::-webkit-scrollbar{display:none}
   .portal-pro input[type=search],.portal-pro input[type=text]{font-size:16px}
 }
-.portal-pro .mast #daily-public{padding:6px 12px;background:#ffffff15;border:1px solid #ffffff85;color:#fff;border-radius:7px;display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font-weight:600;line-height:22px;font-size:14px}
-.portal-pro .mast #daily-public:hover,.portal-pro .mast #daily-public:focus-visible{background:#fff;color:#0856a5}
-#daily-public span{font-size:20px;line-height:18px}
 .sv3-table-actions{scroll-margin-top:90px}
 .public-quote-bar{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin:7px 0 10px;min-height:30px;font-size:13px;flex-wrap:wrap;color:#365675}
-.public-quote-bar button{font-size:13px;padding:4px 11px;background:#f4f9ff;border:1px solid #bdd4ed;color:#0c58a6;border-radius:6px}
 .public-quote-line{color:#085baf;font-weight:650;margin:5px 0 4px;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.5}
 .sv3-table .sv3-col-quote_date{min-width:102px;font-variant-numeric:tabular-nums}
 .sv3-table :is(.sv3-col-quote_unit,.sv3-col-quote_acc,.sv3-col-quote_daily){min-width:84px;font-variant-numeric:tabular-nums}
 .q-pos{color:#b82e46}.q-neg{color:#12815c}
 @media (max-width:760px){
  .portal-pro .shell .mast .stamp{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
- .portal-pro .mast #daily-public{padding:4px 10px;font-size:13px;gap:5px}
  .portal-pro .shell .mast dl.header-dates{gap:12px}
  .public-quote-bar{justify-content:space-between;gap:5px;font-size:12px}
  .public-quote-line{font-size:14px}
+}
+.portal-pro .mast .nav-actions{display:flex;gap:8px;align-items:center}
+.portal-pro .mast .nav-actions button{border:1px solid #ffffff80;border-radius:7px;background:#ffffff12;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 11px;font:600 14px/20px "Segoe UI","Microsoft YaHei",sans-serif;white-space:nowrap;cursor:pointer}
+.portal-pro .mast .nav-actions svg{stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none;width:17px;height:17px}
+.portal-pro .mast .nav-actions #public-quote-refresh{background:#fff;color:#09569e}
+.portal-pro .mast .nav-actions button:hover{box-shadow:0 2px 8px #013e7777;background:#ffffff2b}
+.portal-pro .mast .nav-actions #public-quote-refresh:hover{background:#edf7ff}
+.portal-pro .mast .nav-actions button:disabled{opacity:.8;cursor:progress}
+#quote-result{position:fixed;right:4vw;bottom:calc(20px + env(safe-area-inset-bottom));z-index:1100;max-width:92vw;pointer-events:none;background:#133d65;color:white;padding:12px 16px;border-radius:9px;box-shadow:0 4px 18px #093f7425}
+#update-panel{box-sizing:border-box;width:min(436px,94vw);max-height:88dvh;margin:auto;padding:0;background:white;color:#183753;border:0;border-radius:16px;box-shadow:0 24px 80px #0e315342;text-align:left}
+#update-panel::backdrop{background:#0c264961}
+#update-panel form{display:flex;align-items:center;justify-content:space-between;margin:0;padding:16px 22px 0}
+#update-panel form button{background:none;color:#486783;border:0;font-size:24px;line-height:32px;width:32px;border-radius:7px;cursor:pointer}
+#update-panel h2{margin:0;font-size:19px}
+#update-panel section{margin:15px 22px 20px}
+#update-panel section:first-of-type{padding:16px;border-radius:10px;background:linear-gradient(115deg,#e9f4ff,#f3faff)}
+#update-panel h3{margin:0 0 6px;font-size:15px;color:#1c4268}
+#update-panel p{margin:6px 0 0;font-size:13px;line-height:1.65;color:#536c85}
+#update-panel section button{display:block;border:0;background:none;color:#075fae;font-size:14px;font-weight:600;padding:0;margin:10px 0 0;cursor:pointer}
+#update-panel section button:hover{text-decoration:underline}
+#update-panel dl{margin:10px 0;padding:8px 0;border-block:1px solid #e1ecf6}
+#update-panel dl div{display:flex;justify-content:space-between;line-height:28px}
+#update-panel dd{margin:0;font-weight:600}
+#update-panel #research-time{color:#183753;font-weight:600}
+@media(max-width:1050px){
+ .portal-pro .shell>header.mast{flex-wrap:wrap;gap:10px}
+ .portal-pro .shell .mast .stamp{flex-wrap:wrap;gap:10px;margin-left:auto}
+ .portal-pro .mast .nav-actions{margin-left:auto}
+ .portal-pro .mast .nav-actions button{padding:6px 9px;font-size:13px}
+}
+@media(max-width:900px){
+ .portal-pro .shell .mast .stamp{justify-content:space-between;width:100%}
+}
+@media(max-width:560px){
+ .portal-pro .shell .mast .stamp{display:grid;grid-template-columns:auto auto}
+ .portal-pro .shell .mast dl.header-dates{flex-direction:column;align-items:start;gap:4px}
+ .portal-pro .shell .mast dl.header-dates>div{display:flex;gap:5px}
+ .portal-pro .mast .nav-actions{display:grid;gap:5px}
+ .portal-pro .mast .nav-actions button{padding:4px 9px;min-height:32px}
 }

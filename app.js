@@ -257,7 +257,31 @@ let displayedRun,monitorVersion,monitorRun;
 $('#pkcount').textContent=basket.size;
 routeFromHash().catch(busyError);
 
+const updatePanel=document.getElementById('update-panel');
+const newRelease=document.getElementById('new-release');
+newRelease.onclick=()=>location.reload();
+document.getElementById('update-info').onclick=async()=>{
+ updatePanel.showModal();
+ try{
+  const r=await fetch('release.json',{cache:'no-store'});
+  if(r.ok){
+   const latest=await r.json();
+   newRelease.hidden=!(latest.run_id>document.documentElement.dataset.version);
+  }
+ }catch{/* The dialog still describes the version currently on screen. */}
+};
+let quoteTimer;
+document.getElementById('public-quote-refresh').onclick=async()=>{
+ const result=document.getElementById('quote-result');
+ clearTimeout(quoteTimer);
+ result.hidden=true;
+ await refreshQuotes(true);
+ result.textContent=document.getElementById('public-quote-state').textContent;
+ result.hidden=false;
+ quoteTimer=setTimeout(()=>result.hidden=true,5500);
+};
 document.getElementById('daily-public').onclick=async()=>{
+ updatePanel.close();
  if(view!=='screen')await navigate('screen');
  const preset=document.getElementById('preset');
  if(!preset)return;

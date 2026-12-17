@@ -49,7 +49,7 @@ function publicTable(){
   window.addEventListener('message',receive);
   const csp="default-src 'none'; script-src 'nonce-"+nonce+"' "+feed+"; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'";
   frame.srcdoc='<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="'+csp+'">'+
-    '<script src="'+(feed+query).replaceAll('&','&amp;')+'" referrerpolicy="no-referrer"><\/script>'+
+    '<script src="'+(feed+query+'&_='+Date.now()).replaceAll('&','&amp;')+'" referrerpolicy="no-referrer"><\/script>'+
     '<script nonce="'+nonce+'">const data=globalThis.db;let table=null;'+
      'if(Array.isArray(data?.datas)&&data.datas.length<=50000){table={dates:data.showday,total:data.record,rows:data.datas.map(r=>[r[0],r[3],r[4],r[5],r[6],r[8]])}}'+
      'parent.postMessage({nonce:"'+nonce+'",table},"*");<\/script>';
@@ -111,10 +111,12 @@ function publish(){
  }
  status.date=latest;status.count=count;
  document.querySelectorAll('[data-quote-code]').forEach(drawQuote);
- const info=document.querySelector('#public-quote-state');
- if(info)info.textContent=status.busy?'查询最新披露…':status.kind==='live'?'最新披露 '+latest+' · '+count.toLocaleString('zh-CN')+' 个份额':status.kind==='offline'?(latest?'最近可用净值 · '+latest:'净值暂时无法载入'):'';
+ const message=status.busy?'查询最新披露…':status.kind==='live'?'最新披露 '+latest+' · '+count.toLocaleString('zh-CN')+' 个份额':status.kind==='offline'?(latest?'查询未成功，保留最近可用净值 · '+latest:'净值暂时无法载入'):'等待查询';
+ document.querySelectorAll('#public-quote-state,.public-quote-bar').forEach(el=>el.textContent=message);
+ const time=document.querySelector('#quote-time');
+ if(time&&checked)time.textContent='最近查询（北京时间） '+new Date(checked).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
  const btn=document.querySelector('#public-quote-refresh');
- if(btn){btn.disabled=status.busy;btn.textContent=status.busy?'查询中…':'刷新净值'}
+ if(btn){btn.disabled=status.busy;btn.querySelector('span').textContent=status.busy?'查询中…':'刷新净值'}
  window.dispatchEvent(new CustomEvent('quote-book',{detail:{...status}}));
 }
 export function refreshQuotes(force=false){
