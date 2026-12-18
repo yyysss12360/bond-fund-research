@@ -2013,3 +2013,16 @@ body{ -webkit-text-size-adjust:100%; text-size-adjust:100% }
  .portal-pro .mast .nav-actions{display:grid;gap:5px}
  .portal-pro .mast .nav-actions button{padding:4px 9px;min-height:32px}
 }
+
+#update-panel [hidden]{display:none!important}
+#update-panel .cloud-section{border-left:3px solid #2877bd;padding-left:13px}
+#update-panel .cloud-section summary,#update-panel .cloud-section a{cursor:pointer;color:#075fae;font-size:14px;font-weight:600}
+#cloud-setup{margin-top:8px}
+#cloud-setup label{display:block;margin:12px 0 5px;font-size:14px}
+#cloud-key{box-sizing:border-box;width:100%;border:1px solid #b9cfe1;border-radius:7px;padding:8px;font-size:16px;background:white;color:#143a5d}
+#update-panel #cloud-connect,#update-panel #new-release{background:#105aa3;color:white;padding:9px 13px;border-radius:7px}
+#update-panel #cloud-connect:disabled{opacity:.6;cursor:progress}
+#update-panel #cloud-state{overflow-wrap:anywhere}
+#public-quote-refresh[data-cloud=busy] svg{animation:nav-refresh-spin 1.6s linear infinite}
+@keyframes nav-refresh-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#public-quote-refresh[data-cloud=busy] svg{animation:none}}

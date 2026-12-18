@@ -116,7 +116,7 @@ function publish(){
  const time=document.querySelector('#quote-time');
  if(time&&checked)time.textContent='最近查询（北京时间） '+new Date(checked).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
  const btn=document.querySelector('#public-quote-refresh');
- if(btn){btn.disabled=status.busy;btn.querySelector('span').textContent=status.busy?'查询中…':'刷新净值'}
+ if(btn&&btn.dataset.cloud!=='busy'){btn.disabled=status.busy;btn.querySelector('span').textContent=status.busy?'查询中…':'刷新净值'}
  window.dispatchEvent(new CustomEvent('quote-book',{detail:{...status}}));
 }
 export function refreshQuotes(force=false){

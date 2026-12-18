@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#085baf">
 <title>债券基金研究与评价</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230758aa'/%3E%3Cpath d='M6 22L13 14L18 18L26 8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
-<script type="importmap">{"imports":{"./quotes.js":"./quotes.js?v=header","./screener.js":"./screener.js?v=header"}}</script>
+<script type="importmap">{"imports":{"./quotes.js":"./quotes.js?v=cloud1","./screener.js":"./screener.js?v=cloud1"}}</script>
 <link rel="modulepreload" href="catalog-wire.js">
 <link rel="modulepreload" href="public-reader.js">
 <link rel="modulepreload" href="resources.js">
 <link rel="modulepreload" href="page-position.js">
 <link rel="modulepreload" href="sharpe-protocol.js">
 <link rel="modulepreload" href="fund-match.js">
-<link rel="modulepreload" href="screener.js?v=header">
+<link rel="modulepreload" href="screener.js?v=cloud1">
 <link rel="modulepreload" href="ratings.js">
 <link rel="modulepreload" href="tag-hints.js">
 <link rel="modulepreload" href="recent-tracking.js">
@@ -23,7 +23,7 @@
 <link rel="modulepreload" href="duration-definitions.js">
 <link rel="modulepreload" href="fund-search.js">
 <link rel="modulepreload" href="selection-history.js">
-<link rel="modulepreload" href="quotes.js?v=header">
+<link rel="modulepreload" href="quotes.js?v=cloud1">
 <script>
  const openingMonitor = location.hash === '#monitor';
  const first = document.createElement('link');
@@ -31,8 +31,8 @@
  first.href = openingMonitor ? 'pro-data/monitor.bin?rev=20261218_103649_588776' : 'pro-data/screen.bin?rev=20261218_103649_588776';
  document.head.append(first);
 </script>
-<link rel="modulepreload" href="app.js?v=20261218_103649_588776-periods">
-<link rel="stylesheet" href="portal.css?v=20261218_103649_588776">
+<link rel="modulepreload" href="app.js?v=20261218_103649_588776-cloud1">
+<link rel="stylesheet" href="portal.css?v=20261218_103649_588776-cloud1">
 </head>
 <body class="portal-pro">
 <a class="skip" href="#content">跳至主要内容</a>
@@ -54,12 +54,25 @@
  <section><h3>最新净值</h3><strong id="public-quote-state" role="status">查询最新披露…</strong>
  <p id="quote-time"></p>
  <button type="button" id="daily-public">查看最新净值表 <span aria-hidden="true">→</span></button></section>
+ <section class="cloud-section">
+ <h3>云端整站更新</h3>
+ <p role="status" id="cloud-state">正在读取本机授权…</p>
+ <button type="button" id="cloud-remove" hidden>移除本机授权</button>
+ <details id="cloud-setup" hidden>
+  <summary>站长首次授权</summary>
+  <p>仅限本人设备。<a href="https://github.com/settings/personal-access-tokens/new?name=Bond%20daily&amp;target_name=yyysss12360&amp;actions=write&amp;expires_in=90" target="_blank" rel="noopener noreferrer">创建专用令牌</a>，选择 Only select repositories，仅勾选 <b>bond-fund-portal</b>，确认 Actions 为 Read and write。</p>
+  <p>令牌仅发送给 GitHub，保存在此浏览器，有效期内可一键更新。请勿在共享设备上使用。</p>
+  <label for="cloud-key">GitHub 细粒度令牌</label>
+  <input type="password" id="cloud-key" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="255">
+  <button type="button" id="cloud-connect">授权本机并立即更新</button>
+ </details>
+ </section>
  <section><h3>已发布的研究数据</h3><p id="research-state">正在读取…</p>
  <dl><div><dt>业绩截至</dt><dd><time data-header-date="nav_date">—</time></dd></div>
  <div><dt>高频久期</dt><dd><time data-header-date="duration_date">—</time></dd></div>
  <div><dt>完整周评分</dt><dd><time data-header-date="score_date">—</time></dd></div></dl>
  <p>研究数据生成时间（北京时间）<br><time id="research-time">—</time></p>
- <p>刷新净值仅查询天天基金披露的最新数据。业绩和久期随研究版本发布，评分按完整周更新。</p>
+ <p>每天北京时间 08:30 启动，10:00 未发布时补跑。评分和选基按完整周更新。</p>
  <button type="button" id="new-release" hidden>发现新版研究数据，重新加载</button></section>
 </dialog>
 <nav class="portal-nav" aria-label="主要模块">
@@ -78,7 +91,7 @@
 <div id="toast" role="status"></div>
 <script src="editions/workspace.js"></script>
 <script src="editions/module-views.js"></script>
-<script type="module" src="app.js?v=20261218_103649_588776-periods"></script>
+<script type="module" src="app.js?v=20261218_103649_588776-cloud1"></script>
 <script type="module" src="data-refresh.js?v=20261218_103649_588776"></script>
 </body>
 </html>
