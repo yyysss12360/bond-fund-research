@@ -1,15 +1,16 @@
 {
-  "as_of": "2026-12-23",
-  "nav_date": "2026-12-22",
+  "as_of": "2026-12-24",
+  "nav_date": "2026-12-23",
   "score_date": "2026-12-18",
-  "duration_date": "2026-12-22",
-  "duration_environment_date": "2026-12-22",
+  "duration_date": "2026-12-23",
+  "duration_environment_date": "2026-12-23",
   "products": 2855,
   "scored": 2665,
-  "updated_at": "2026-12-23T14:25:36.323052+08:00",
-  "run_id": "20261223_142207_104202",
+  "updated_at": "2026-12-24T14:34:41.519544+08:00",
+  "run_id": "20261224_143102_720609",
   "presentation_ready": true,
   "nav_held_codes": [
+    "005781",
     "008485",
     "021921"
   ]
