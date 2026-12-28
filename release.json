@@ -1,13 +1,13 @@
 {
-  "as_of": "2026-12-27",
+  "as_of": "2026-12-28",
   "nav_date": "2026-12-25",
   "score_date": "2026-12-25",
   "duration_date": "2026-12-25",
   "duration_environment_date": "2026-12-25",
   "products": 2855,
   "scored": 2665,
-  "updated_at": "2026-12-27T08:34:23.329452+08:00",
-  "run_id": "20261227_083121_291364",
+  "updated_at": "2026-12-28T08:34:16.539855+08:00",
+  "run_id": "20261228_083142_003864",
   "presentation_ready": true,
   "nav_held_codes": [
     "005781",
