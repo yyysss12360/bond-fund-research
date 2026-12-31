@@ -1,6 +1,6 @@
 // The public edition reads dated data files only. Account, filter and portfolio state stay on this device.
 const root = new URL('./', import.meta.url);
-const version = globalThis.document?.documentElement.dataset.version || '20261230_145717_637772';
+const version = globalThis.document?.documentElement.dataset.version || '20261231_093520_770340';
 const nativeFetch = globalThis.fetch.bind(globalThis);
 const reply = (data, status=200) => new Response(JSON.stringify(data), {
   status, headers:{'Content-Type':'application/json; charset=utf-8', 'X-Snapshot':version}
